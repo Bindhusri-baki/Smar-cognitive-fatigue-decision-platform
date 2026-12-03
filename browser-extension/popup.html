@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SCFDIP Activity Tracker</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      margin: 0;
+    }
+    
+    h2 {
+      margin: 0 0 15px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .status {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    
+    .status-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .label {
+      opacity: 0.8;
+    }
+    
+    .value {
+      font-weight: 600;
+    }
+    
+    .indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    
+    .indicator.active {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    
+    .indicator.inactive {
+      background: #ef4444;
+    }
+    
+    .auth-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    
+    input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      margin-top: 8px;
+      font-size: 12px;
+      box-sizing: border-box;
+    }
+    
+    button {
+      width: 100%;
+      padding: 10px;
+      background: white;
+      color: #667eea;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 13px;
+      transition: transform 0.2s;
+    }
+    
+    button:hover {
+      transform: scale(1.02);
+    }
+    
+    button:active {
+      transform: scale(0.98);
+    }
+    
+    .info {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h2>🧠 Activity Tracker</h2>
+  
+  <div class="status">
+    <div class="status-item">
+      <span class="label">Status:</span>
+      <span class="value">
+        <span class="indicator" id="statusIndicator"></span>
+        <span id="statusText">Loading...</span>
+      </span>
+    </div>
+    <div class="status-item">
+      <span class="label">Current App:</span>
+      <span class="value" id="currentApp">-</span>
+    </div>
+    <div class="status-item">
+      <span class="label">Session ID:</span>
+      <span class="value" id="sessionId" style="font-size: 10px;">-</span>
+    </div>
+  </div>
+  
+  <div class="auth-section">
+    <div style="font-size: 12px; margin-bottom: 5px;">Authentication Token:</div>
+    <input type="password" id="authToken" placeholder="Paste your auth token here">
+    <button id="saveToken">Save Token</button>
+  </div>
+  
+  <div class="info">
+    💡 To get your auth token:<br>
+    1. Log in to the portal<br>
+    2. Open DevTools (F12)<br>
+    3. Go to Application → Local Storage<br>
+    4. Copy the 'token' value
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
